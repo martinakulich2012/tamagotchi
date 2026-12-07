@@ -14,22 +14,8 @@ hunger = 50
 entertainment = 50
 awakelevel = 50
 
-running = True
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        elif event.type == pygame.KEYDOWN:
-            keys = pygame.key.get_pressed()
-            if keys[pygame.K_1]:
-                print("ok nice you fed it cool")
-            if keys[pygame.K_2]:
-                print("ok nice you played with it cool")
-            if keys[pygame.K_3]:
-                print("ok nice you put it to sleep cool")
-
 class tamagotchi:
-    def __init__(self, name, entertainment, awakelevel):
+    def __init__(self, name, hunger, entertainment, awakelevel):
         self.name = name
         self.hunger = hunger
         self.entertainment = entertainment
@@ -43,3 +29,37 @@ class tamagotchi:
 
     def sleep(self):
         self.awakelevel += 50
+
+pet = tamagotchi("dog", 100, 100, 100)
+
+print(pet.name)
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN:
+            keys = pygame.key.get_pressed()
+            if keys[pygame.K_1]:
+                print("ok nice you fed it cool")
+                pet.feed()
+            if keys[pygame.K_2]:
+                print("ok nice you played with it cool")
+                pet.play()
+            if keys[pygame.K_3]:
+                print("ok nice you put it to sleep cool")
+                pet.sleep()
+        elif pet.hunger < 0:
+            print("man, you forgot to feed your pet!")
+            running = False
+        elif pet.entertainment < 0:
+            print("man, you forgot to play with your pet!")
+            running = False
+        elif pet.awakelevel < 0:
+            print("man, you forgot to put your pet to sleep!")
+            running = False
+    pygame.time.delay(1000)
+    pet.hunger -= 1
+    pet.entertainment -= 1
+    pet.awakelevel -= 1
+    print(pet.hunger, pet.entertainment, pet.awakelevel)
