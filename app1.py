@@ -73,7 +73,7 @@ while running:
     if pet.hunger < 0 or pet.entertainment < 0 or pet.awakelevel < 0 or pet.hunger > 125 or pet.entertainment > 125 or pet.awakelevel > 125:
         gameover = pygame.font.SysFont(None, 300)
         textsurface = hungertext.render("YOU LOSE :(", True, (255, 255, 255))
-        screen.blit(textsurface, (300, 25))
+        screen.blit(textsurface, (300, 500))
         pygame.display.flip()
         petalive = False
     pygame.time.delay(1000)
@@ -85,7 +85,7 @@ while running:
     textsurface = entertainmenttext.render("Entertainment: " + str(pet.entertainment), True, (255, 255, 255))
     screen.blit(textsurface, (575, 70))
     awaketext = pygame.font.SysFont(None, 24)
-    textsurface = awaketext.render("Hunger: " + str(pet.awakelevel), True, (255, 255, 255))
+    textsurface = awaketext.render("Sleep: " + str(pet.awakelevel), True, (255, 255, 255))
     screen.blit(textsurface, (575, 90))
     if petalive == True: 
         pygame.display.flip()
