@@ -8,20 +8,24 @@ pygame.display.set_caption("tamagotchi simulator method 2026 unpatched")
 buttonone = pygame.Rect(30, 45, 100, 50)
 buttontwo = pygame.Rect(30, 105, 100, 50)
 buttonthree = pygame.Rect(30, 165, 100, 50)
+textcover = pygame.Rect(575, 50, 150, 75)
 
-screen.fill((30, 30, 30))
+screen.fill((0, 0, 0))
 pygame.draw.rect(screen, (0, 200, 0), buttonone)
 pygame.draw.rect(screen, (0, 200, 0), buttontwo)
 pygame.draw.rect(screen, (0, 200, 0), buttonthree)
 textone = pygame.font.SysFont(None, 24)
-textsurface = textone.render("Feed", True, (255, 255, 255))
-screen.blit(textsurface, (57, 55))
+textsurface = textone.render("Feed +20", True, (255, 255, 255))
+screen.blit(textsurface, (50, 55))
 texttwo = pygame.font.SysFont(None, 24)
-textsurface = texttwo.render("Play", True, (255, 255, 255))
-screen.blit(textsurface, (63, 115))
+textsurface = texttwo.render("Play +20", True, (255, 255, 255))
+screen.blit(textsurface, (50, 115))
 textthree = pygame.font.SysFont(None, 24)
-textsurface = textthree.render("Sleep", True, (255, 255, 255))
-screen.blit(textsurface, (67, 175))
+textsurface = textthree.render("Sleep +20", True, (255, 255, 255))
+screen.blit(textsurface, (45, 175))
+warningtext = pygame.font.SysFont(None, 18)
+textsurface = warningtext.render("Make sure to not let anything go below 1 or above 125!", True, (255, 255, 255))
+screen.blit(textsurface, (5, 25))
 pygame.display.flip()
 
 hunger = 50
@@ -36,16 +40,15 @@ class tamagotchi:
         self.awakelevel = awakelevel
 
     def feed(self):
-        self.hunger += 25
+        self.hunger += 20
 
     def play(self):
-        self.entertainment += 25
+        self.entertainment += 20
 
     def sleep(self):
-        self.awakelevel += 25
+        self.awakelevel += 20
 
-pet = tamagotchi("dog", 100, 100, 100)
-print(pet.name)
+pet = tamagotchi(input("Character name? "), 100, 100, 100)
 
 stattext = pygame.font.SysFont(None, 24)
 textsurface = stattext.render("Pet Stats:", True, (255, 255, 255))
@@ -53,16 +56,8 @@ screen.blit(textsurface, (575, 10))
 nametext = pygame.font.SysFont(None, 24)
 textsurface = nametext.render("Name: " + pet.name, True, (255, 255, 255))
 screen.blit(textsurface, (575, 30))
-hungertext = pygame.font.SysFont(None, 24)
-textsurface = hungertext.render("Hunger: " + str(pet.hunger), True, (255, 255, 255))
-screen.blit(textsurface, (575, 50))
-entertainmenttext = pygame.font.SysFont(None, 24)
-textsurface = entertainmenttext.render("Entertainment: " + str(pet.entertainment), True, (255, 255, 255))
-screen.blit(textsurface, (575, 70))
-awaketext = pygame.font.SysFont(None, 24)
-textsurface = awaketext.render("Hunger: " + str(pet.awakelevel), True, (255, 255, 255))
-screen.blit(textsurface, (575, 90))
 
+petalive = True
 running = True
 while running:
     for event in pygame.event.get():
@@ -75,24 +70,25 @@ while running:
                 pet.play()
             if buttonthree.collidepoint(event.pos):
                 pet.sleep()
-        elif pet.hunger < 0:
-            print("man, you forgot to feed your pet!")
-            running = False
-        elif pet.entertainment < 0:
-            print("man, you forgot to play with your pet!")
-            running = False
-        elif pet.awakelevel < 0:
-            print("man, you forgot to put your pet to sleep!")
-            running = False
-        elif pet.hunger > 125 or pet.entertainment > 125 or pet.awakelevel > 125:
-            print("ok no no no 125 is the limit")
-            running = False
+    if pet.hunger < 0 or pet.entertainment < 0 or pet.awakelevel < 0 or pet.hunger > 125 or pet.entertainment > 125 or pet.awakelevel > 125:
+        gameover = pygame.font.SysFont(None, 300)
+        textsurface = hungertext.render("YOU LOSE :(", True, (255, 255, 255))
+        screen.blit(textsurface, (300, 25))
+        pygame.display.flip()
+        petalive = False
     pygame.time.delay(1000)
+    pygame.draw.rect(screen, (0, 0, 0), textcover)
+    hungertext = pygame.font.SysFont(None, 24)
     textsurface = hungertext.render("Hunger: " + str(pet.hunger), True, (255, 255, 255))
+    screen.blit(textsurface, (575, 50))
+    entertainmenttext = pygame.font.SysFont(None, 24)
     textsurface = entertainmenttext.render("Entertainment: " + str(pet.entertainment), True, (255, 255, 255))
+    screen.blit(textsurface, (575, 70))
+    awaketext = pygame.font.SysFont(None, 24)
     textsurface = awaketext.render("Hunger: " + str(pet.awakelevel), True, (255, 255, 255))
-    pygame.display.flip()
-    pet.hunger -= 2
-    pet.entertainment -= 2
-    pet.awakelevel -= 2
-    print(pet.hunger, pet.entertainment, pet.awakelevel)
+    screen.blit(textsurface, (575, 90))
+    if petalive == True: 
+        pygame.display.flip()
+        pet.hunger -= 4
+        pet.entertainment -= 4
+        pet.awakelevel -= 4
